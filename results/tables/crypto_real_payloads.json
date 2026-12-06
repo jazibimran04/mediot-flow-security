@@ -1,0 +1,16 @@
+{
+ "n_packets": 2000,
+ "mean_payload_bytes": 161.579,
+ "median_payload_bytes": 64.0,
+ "max_payload_bytes": 2936,
+ "round_trip_ok": 2000,
+ "mean_encrypt_us": 570.1701225012811,
+ "median_encrypt_us": 403.42099998724734,
+ "tamper_rejected": {
+  "ciphertext_bit": 2000,
+  "tag_bit": 2000,
+  "associated_data": 2000,
+  "wrong_nonce": 2000
+ },
+ "tag_bytes": 16
+}
