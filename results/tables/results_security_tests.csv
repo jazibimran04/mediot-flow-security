@@ -1,0 +1,15 @@
+attack,dataset_class,simulation,attempts,accepted,rejected,stopped_by
+Legitimate pump traffic,normal,1000 real day 5 infusion pump payloads,1000,1000,0,none (all should pass)
+Eavesdropping on readings,exfil,search 2000 captured records for vital-sign field names,2000,0,2000,Ascon encryption
+Key recovery from captured handshake,exfil,"1000 recorded handshakes, 2 key guesses each",1000,0,1000,X25519 secret never sent
+"Man in the middle, key swap toward gateway",spoof,1000 handshakes with M1 key replaced,1000,0,1000,device signature over M1
+"Man in the middle, fake gateway",spoof,1000 handshakes with M2 re-signed by attacker,1000,0,1000,gateway signature over M2
+Device impersonation,spoof,1000 handshakes signed with attacker key under real pump ID,1000,0,1000,registered public key
+Unauthenticated probe,recon,1000 handshake requests from unregistered IDs,1000,0,1000,device registry
+"Command injection, forged record",inject,1000 real injection payloads with random ciphertext and tag,1000,0,1000,Ascon tag
+Command injection with another device's key,inject,1000 records sealed under a compromised ECG session,1000,0,1000,per-session keys
+Replay in same session,inject,1000 captured records sent again,1000,0,1000,counter check
+Replay into a new session,inject,1000 old records sent to a fresh session,1000,0,1000,fresh session keys
+Tampering in transit,inject,"1000 records: 250 each with flipped ciphertext bit, tag bit, type, counter",1000,0,1000,Ascon tag over ciphertext and header
+Selective deletion,exfil/spoof,"1000 records, 101 dropped",101,0,101,"counter gap detection (detected, not prevented)"
+Stolen long-term device key,spoof,100 handshakes with the real pump's stolen key,100,100,0,not stopped; needs key revocation

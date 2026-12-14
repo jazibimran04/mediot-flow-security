@@ -1,0 +1,20 @@
+{
+ "handshake_ms_total": 0.3993360299999438,
+ "m1_bytes": 135,
+ "m2_bytes": 123,
+ "record_header_bytes": 28,
+ "tag_bytes": 16,
+ "entropy": {
+  "plaintext_bits_per_byte": 3.655028898880235,
+  "ciphertext_bits_per_byte": 7.9989934046517135,
+  "plaintext_distinct_bytes": 36,
+  "ciphertext_distinct_bytes": 256
+ },
+ "tamper_breakdown_accepted": {
+  "ciphertext bit": 0,
+  "tag bit": 0,
+  "message type": 0,
+  "counter": 0
+ },
+ "seal_open_ms_per_record": 0.9662727980000057
+}

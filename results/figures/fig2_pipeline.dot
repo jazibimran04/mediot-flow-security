@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.32; dpi=300;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1f3b63", fontname="Liberation Serif", fontsize=12, penwidth=1.2, margin="0.18,0.08"];
+  edge [color="#1f3b63", arrowsize=0.7, penwidth=1.1];
+  a [label="MedIoT-Flow packet file\n1,022,768 packets, 23 columns, 20 devices, 7 days"];
+  b [label="Leakage control\ndrop label columns (attack stage, chain ID, stealth level, attack flag)\ndrop identifiers (IPs, session and flow IDs, timestamps, device name)"];
+  c [label="Feature building\nmissing-value flags, payload length, one hot encoding\nfull set: 27 features   |   reduced set: 16 features (shortcut fields removed)"];
+  d [label="Split by capture day\ntrain: days 1 to 3   validate: day 4   test: day 5   normal only: days 6 and 7"];
+  e [label="Detection\nLR, RF, XGBoost\nbinary and 5-class\nclass weights vs SMOTE", fillcolor="#fdf0e8", color="#8a3d12"];
+  f [label="Analysis\nshortcut audit (one field at a time)\nper-class F1, confusion matrix\nfalse alarms, SHAP", fillcolor="#fdf0e8", color="#8a3d12"];
+  g [label="Cryptographic defence\nAscon-AEAD128 on 2,000 real payloads\ntamper tests, X25519/ECDH, ECDSA, Ed25519", fillcolor="#e8f7f2", color="#0b5e4b"];
+  h [label="Attack-to-countermeasure mapping and measured cost"];
+  a -> b -> c -> d; d -> e; d -> g; e -> f; f -> h; g -> h;
+}
